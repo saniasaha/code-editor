@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Code Editor</title>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Monaco Editor -->
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.38.0/min/vs/loader.js"></script>
+
+  <!-- Inline Styles to Fix Overlap & Layout -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg, #1e1e2f);
+      color: var(--fg, #ffffff);
+    }
+
+    #editorContainer {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    #codeEditor {
+      width: 70%;
+      height: 100%;
+      border-right: 1px solid #2f2f40;
+    }
+
+    #outputPanel {
+      width: 30%;
+      height: 100%;
+      background: #121220;
+      padding: 20px;
+      box-sizing: border-box;
+      font-family: 'Fira Code', monospace;
+      overflow-y: auto;
+    }
+
+    #outputPanel h3 {
+      margin-top: 0;
+      border-bottom: 1px solid #2f2f40;
+      padding-bottom: 10px;
+      font-weight: 500;
+    }
+
+    #outputText {
+      white-space: pre-wrap;
+      color: #ffdf80;
+    }
+
+    header {
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(30, 30, 47, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2f2f40;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .controls button {
+      background: #3b3b55;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      margin-left: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .controls button:hover {
+      background: #53537a;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Python Code Editor</h1>
+    <div class="controls">
+      <button id="themeToggle">🌓</button>
+      <button id="runCode">▶ Run</button>
+    </div>
+  </header>
+
+  <div id="editorContainer">
+    <div id="codeEditor"></div>
+    <div id="outputPanel">
+      <h3>Output</h3>
+      <pre id="outputText"></pre>
+    </div>
+  </div>
+  <script src="script-python.js"></script>
+</body>
+</html>

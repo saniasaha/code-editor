@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCraft Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.38.0/min/vs/loader.js"></script>
+</head>
+<body>
+  <header>
+    <h1>CodeCraft</h1>
+    <div class="controls">
+      <button id="themeToggle">🌓</button>
+      <button id="openPreview">🔗 Preview</button>
+    </div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-lang="html">HTML</button>
+    <button class="tab" data-lang="css">CSS</button>
+    <button class="tab" data-lang="js">JavaScript</button>
+  </nav>
+
+  <div id="editorContainer">
+    <div id="htmlEditor" class="editor"></div>
+    <div id="cssEditor" class="editor hidden"></div>
+    <div id="jsEditor" class="editor hidden"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
